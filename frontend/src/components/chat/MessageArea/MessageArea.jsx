@@ -1,27 +1,14 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState } from "react";
 import "./MessageArea.css";
 
-export default function MessageArea({
-  selectedContact,
-  messages,
-  sendMessage,
-  userId,
-  setMessages,
-}) {
+export default function MessageArea({ selectedContact, messages, sendMessage, userId, setMessages }) {
   const [input, setInput] = useState("");
-  const messagesEndRef = useRef(null);
 
-  // --- Send message ---
   const handleSend = () => {
     if (!input.trim()) return;
     sendMessage(input);
     setInput("");
   };
-
-  // --- Auto-scroll to bottom when messages change ---
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
 
   // --- Delete all messages for current contact ---
   const deleteAll = async () => {
@@ -42,18 +29,14 @@ export default function MessageArea({
 
       if (data.message === "deleted") {
         alert("Chat deleted successfully");
-        setMessages([]); // immediately clear messages
+        setMessages([]); // clear messages
       } else {
         alert("Failed to delete chat");
       }
-    } catch (e) {
-      console.error("Error deleting chat:", e);
+    } catch {
+      alert("Error deleting chat");
     }
   };
-
-  // --- Empty state when no contact is selected ---
-
-
 
 
   return (
@@ -74,29 +57,23 @@ export default function MessageArea({
           <div className="no-messages">No messages yet</div>
         ) : (
           messages.map((msg, idx) => {
-            const senderId = msg.sender?._id || msg.sender?.id || msg.sender;
-            const isMe = String(senderId) === String(userId);
-
+            const isMe = msg.sender === userId;
             return (
               <div
-                key={msg._id || msg.createdAt || idx}
+                key={msg._id || idx}
                 className={`chat-bubble ${isMe ? "me" : "them"}`}
               >
                 <div className="message-text">{msg.text}</div>
                 <div className="message-time">
-                  {new Date(msg.createdAt || Date.now()).toLocaleTimeString(
-                    [],
-                    {
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    }
-                  )}
+                  {new Date(msg.createdAt || Date.now()).toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
                 </div>
               </div>
             );
           })
         )}
-        <div ref={messagesEndRef} />
       </div>
 
       {/* Input */}

@@ -44,7 +44,7 @@ export default function Chat() {
         setMessages(formatted);
       } catch (err) {
         console.error("Error loading messages:", err);
-        setMessages([]); // Ensure UI shows empty instead of stale messages
+        setMessages([]); s
       }
     },
     [token]
@@ -60,7 +60,7 @@ export default function Chat() {
   useEffect(() => {
     const handleNewMessage = (msg) => {
       const senderId = msg.sender?._id || msg.sender?.id || msg.sender;
-      if (String(senderId) === String(userId)) return; // Ignore own messages
+      if (String(senderId) === String(userId)) return; 
 
       if (
         selectedContact &&
@@ -83,7 +83,6 @@ export default function Chat() {
   }, [selectedContact, userId]);
 
 
-  // Load contacts and last selected contact
   // Load contacts
   useEffect(() => {
     if (!token) return;
@@ -95,11 +94,9 @@ export default function Chat() {
         });
         const data = await res.json();
 
-        // Filter out self
         const filteredContacts = data.filter(c => c._id !== userId);
         setContacts(filteredContacts);
 
-        // Load last selected contact after contacts are set
         const lastContact = JSON.parse(localStorage.getItem("lastContact"));
         if (lastContact) {
           const found = filteredContacts.find(c => c._id === lastContact._id);
@@ -127,7 +124,6 @@ export default function Chat() {
     // Emit via socket
     socket.emit("sendMessage", msg);
 
-    // Optimistically update UI
     setMessages((prev) => [
       ...prev,
       { ...msg, sender: { _id: userId }, createdAt: new Date() },

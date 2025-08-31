@@ -3,7 +3,7 @@ const router = express.Router();
 const auth = require("../middleware/auth");
 const Message = require("../models/Messages.js");
 
-// GET messages between logged-in user and selected user
+// GET messages 
 router.get("/messages/:receiverId", auth, async (req, res) => {
   try {
     const senderId = req.user.id;
@@ -16,8 +16,8 @@ router.get("/messages/:receiverId", auth, async (req, res) => {
       ],
     })
       .sort({ createdAt: 1 })
-      .populate("sender", "name email")    // populate sender info
-      .populate("receiver", "name email"); // populate receiver info
+      .populate("sender", "name email")    
+      .populate("receiver", "name email"); 
 
     res.json(messages);
   } catch (err) {
@@ -36,7 +36,6 @@ router.post("/send", auth, async (req, res) => {
       return res.status(400).json({ message: "Receiver and text are required" });
     }
 
-    // Ensure receiver is string (ObjectId)
     const newMessage = await Message.create({
       sender,
       receiver: typeof receiver === "string" ? receiver : receiver._id,
@@ -56,7 +55,6 @@ router.post("/send", auth, async (req, res) => {
 
 //Delete all the messages;
 
-// Delete all messages between logged-in user and selected contact
 router.delete("/delete/:receiverId", auth, async (req, res) => {
   try {
     const senderId = req.user.id; // logged-in user
