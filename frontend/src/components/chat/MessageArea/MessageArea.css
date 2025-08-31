@@ -1,0 +1,144 @@
+.message-area {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid hsl(215, 28%, 17%); /* dark border */
+  background-color: #0F172A; /* dark background */
+}
+
+.chat-header {
+  display: flex;
+  justify-content: center;   /* center the title */
+  align-items: center;
+  position: relative;
+  padding: 10px 15px;
+  background-color: #1E293B; /* dark header */
+  border-bottom: 1px solid #1F2937;
+  padding-bottom: 22px;
+}
+
+.chat-title {
+  font-size: 17px;
+  font-weight: 500;
+  text-align: center;
+  color: #fff; /* white title */
+}
+
+.delete-btn {
+  position: absolute;
+  right: 15px;               /* push to right corner */
+  background-color: #EF4444; /* red accent */
+  border: none;
+  padding: 6px 12px;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.delete-btn:hover {
+  background-color: #DC2626; /* darker red */
+}
+
+.chat-messages {
+  flex-grow: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-bubble {
+  max-width: 60%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  position: relative;
+  font-size: 14px;
+  color: #fff; /* text always white */
+}
+
+/* My messages */
+.chat-bubble.me {
+  align-self: flex-end;
+  background: #2C3444; /* dark gray-blue */
+  border-bottom-right-radius: 4px;
+}
+
+/* Their messages */
+.chat-bubble.them {
+  align-self: flex-start;
+  background: #3E4657; /* lighter gray-blue */
+  border-bottom-left-radius: 4px;
+}
+
+.message-text {
+  margin-bottom: 4px;
+}
+
+.message-time {
+  font-size: 11px;
+  color: #9CA3AF; /* light gray */
+  text-align: right;
+}
+
+.chat-input {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid #1F2937; /* dark border */
+  background: #111827; /* dark input area */
+}
+
+.chat-input input {
+  flex-grow: 1;
+  padding: 10px;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  background: #1F2937; /* dark input */
+  color: #fff;
+}
+
+.chat-input input::placeholder {
+  color: #9CA3AF; /* gray placeholder */
+}
+
+.chat-input button {
+  margin-left: 8px;
+  padding: 10px 16px;
+  background: #3B82F6; /* blue accent */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.chat-input button:hover {
+  background: #2563EB; /* darker blue */
+}
+.no-messages {
+  color: #E5E7EB;
+  font-size: 18px;
+  font-weight: 500;
+  text-align: center;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+/* when no contact is selected */
+.empty-chat {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0F172A; /* dark background */
+  height: 100%;
+}
+
+.empty-text {
+  color: #E5E7EB;  /* light gray */
+  font-size: 18px;
+  font-weight: 500;
+  text-align: center;
+  opacity: 0.9;
+}
